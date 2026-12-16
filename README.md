@@ -73,7 +73,7 @@ The login packet (`protocolgame.lua`) carries the UUID token and the machine nam
 
 `hwidhook.js` hooks the hash engine (`base + 0x47ad70`; rebase per patch), the aggregator (`base + 0x47b510`), the salt appender (`base + 0x47bd60`) and the `operator<<` inserts (`base + 0xed9580` strings, `base + 0xd0dd00` u64, `base + 0xd0d8c0` u16). It logs each engine call with mode, input and output (40-char hex in mode 0, 20 raw bytes in mode 1) and the 7 metric inserts in order. For the HWID chain the engine fires twice: mode 0 on the concatenated metrics, mode 1 on `<40-char hex>M24i1HcW18(&Nlve`. Other calls come from `g_crypt.sha1`.
 
-`runhook.py` spawns `pxgme.exe` with the install folder as cwd, loads `hwidhook.js`, waits for both HWID passes and for `Running...` in the client log, then kills the process. Events are written to `hook_out.jsonl`. Requires Frida (tested on Python 3.14, Frida 17.27).
+`runhook.py` spawns `pxgme.exe` with the install folder as cwd, loads `hwidhook.js`, waits for both HWID passes and for `Running...` in the client log, then kills the process. Events are written to `hook_out.jsonl`. Requires Frida.
 
 ```
 py -3.14 runhook.py            # --exe, --timeout 40, --keep
